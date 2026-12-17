@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Не вакансия. Приглашение на кофе и доход до 70% — АН «Время жить в ДОМЕ»</title>
+  <meta name="description" content="Личное приглашение в команду АН «Время жить в ДОМЕ» (Пенза). Калькулятор дохода 50% → 70%, свой юрист, сильная CRM, 2 офиса." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rucyno.github.io/vjvd-invite/" />
+  <meta property="og:title" content="Не вакансия. Приглашение на кофе и доход до 70%" />
+  <meta property="og:description" content="АН «Время жить в ДОМЕ» (Пенза). Посчитай свой доход на интерактивном калькуляторе и запишись на кофе с Екатериной." />
+  <meta property="og:image" content="https://rucyno.github.io/vjvd-invite/preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0D0F;
+      --surface: #13171B;
+      --surface-2: #1A2026;
+      --border: rgba(255,255,255,0.09);
+      --lime: #B6EC2E;
+      --lime-dim: rgba(182, 236, 46, 0.14);
+      --text: #F5F7F9;
+      --muted: #9AA3AE;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 500px at 85% -5%, rgba(182, 236, 46, 0.14), transparent 60%),
+        radial-gradient(600px 400px at -10% 35%, rgba(182, 236, 46, 0.07), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 12px;
+    }
+    .brand-svg { width: 196px; height: auto; color: #FFFFFF; }
+    .vip-pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0B0D0F;
+      background: var(--lime);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Hero card */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, #161B20 0%, #0F1215 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .hero-photo-wrap {
+      position: relative;
+      height: 330px;
+      overflow: hidden;
+      background: #14171B;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 58% 36%;
+      transform: scale(1.58);
+      filter: contrast(1.05) saturate(1.03);
+    }
+    .hero-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(11,13,15,0.98) 0%, rgba(11,13,15,0.86) 22%, rgba(11,13,15,0) 44%, rgba(11,13,15,0) 70%, rgba(11,13,15,0.92) 100%),
+        linear-gradient(180deg, rgba(11,13,15,0.35) 0%, rgba(11,13,15,0) 20%, rgba(11,13,15,0) 55%, rgba(15,18,21,0.98) 98%);
+    }
+    .hero-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      background: rgba(11,13,15,0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(182, 236, 46, 0.45);
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      padding: 0 22px 24px;
+      margin-top: -34px;
+    }
+    h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 25px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    h1 span { color: var(--lime); }
+    .hero-sub {
+      font-size: 14.5px;
+      color: #C7CFD9;
+      margin-bottom: 18px;
+    }
+    .person-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .person-name { font-weight: 800; font-size: 15px; }
+    .person-role { font-size: 12.5px; color: var(--muted); }
+    .btn-mini {
+      text-decoration: none;
+      background: var(--lime);
+      color: #0B0D0F;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+      transition: transform .15s ease;
+    }
+    .btn-mini:active { transform: scale(0.97); }
+
+    /* Mode Switcher */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .sec-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 18px;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #0B0D0F;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .seg button.active {
+      background: var(--lime);
+      color: #0B0D0F;
+    }
+    .perks-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .perks-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #DCE2EA;
+    }
+    .dot {
+      flex: 0 0 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--lime-dim);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    /* Calculator */
+    .calc-row {
+      margin-bottom: 16px;
+    }
+    .calc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .calc-head strong {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 17px;
+      color: #FFFFFF;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--lime);
+      height: 6px;
+      cursor: pointer;
+    }
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #0E1114;
+      color: #D0D7E0;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .chip.active {
+      border-color: var(--lime);
+      background: var(--lime-dim);
+      color: var(--lime);
+    }
+    .result-box {
+      background: linear-gradient(135deg, rgba(182, 236, 46, 0.16), rgba(182, 236, 46, 0.04));
+      border: 1px solid rgba(182, 236, 46, 0.4);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+    .tier-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #D7E4B6;
+      margin-bottom: 8px;
+    }
+    .tier-badge {
+      background: var(--lime);
+      color: #0B0D0F;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .income-big {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 30px;
+      color: var(--lime);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .income-sub {
+      font-size: 13px;
+      color: #C7CFD9;
+      margin-top: 4px;
+    }
+
+    /* Kitchen Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mini-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .mini-card .ic {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .mini-card h3 {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .mini-card p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* CTA */
+    .cta-card {
+      background: linear-gradient(155deg, #171D12 0%, #12161A 100%);
+      border: 1px solid rgba(182, 236, 46, 0.35);
+      border-radius: 26px;
+      padding: 22px;
+      text-align: center;
+    }
+    .cta-card p {
+      font-size: 14px;
+      color: #C9D2DC;
+      margin-bottom: 18px;
+    }
+    .btn-stack {
+      display: grid;
+      gap: 10px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 15px 18px;
+      border-radius: 15px;
+      transition: transform .15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--lime);
+      color: #0B0D0F;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      color: #FFFFFF;
+      border: 1px solid var(--border);
+    }
+    .qr-footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: left;
+    }
+    .qr-footer img {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      background: #FFF;
+      padding: 3px;
+    }
+    .qr-footer span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    @media (max-width: 400px) {
+      h1 { font-size: 21px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .income-big { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <svg viewBox="0 0 280 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-svg">
+  <g fill="currentColor">
+    <text x="0" y="21" font-family="Unbounded, Manrope, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.02em">ВРЕМЯ</text>
+    <text x="0" y="38" font-family="Unbounded, Manrope, sans-serif" font-weight="700" font-size="12.5" letter-spacing="0.02em">ЖИТЬ В</text>
+  </g>
+  <path d="M92 34 L126 8 L156 26 L156 44 L86 44" stroke="#B6EC2E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="120" y="22" width="6.5" height="6.5" rx="1" fill="#B6EC2E"/>
+  <rect x="129" y="22" width="6.5" height="6.5" rx="1" fill="#B6EC2E"/>
+  <rect x="120" y="31" width="6.5" height="6.5" rx="1" fill="#B6EC2E"/>
+  <rect x="129" y="31" width="6.5" height="6.5" rx="1" fill="#B6EC2E"/>
+  <text x="163" y="42" font-family="Unbounded, Manrope, sans-serif" font-weight="800" font-size="25" fill="currentColor" letter-spacing="-0.02em">ОМЕ</text>
+  <text x="0" y="53" font-family="Manrope, sans-serif" font-weight="700" font-size="8.2" fill="#9AA3AE" letter-spacing="0.22em">АГЕНТСТВО НЕДВИЖИМОСТИ · ПЕНЗА</text>
+</svg>
+      <span class="vip-pill">VIP Invite</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-photo-wrap">
+        <div class="hero-badge">Личное приглашение · Пенза</div>
+        <img class="hero-photo" src="ekaterina.jpg" alt="Екатерина Дмитриева — руководитель группы АН Время жить в ДОМЕ" />
+      </div>
+      <div class="hero-body">
+        <h1>Не вакансия.<br>Приглашение на кофе и <span>до 70%</span></h1>
+        <p class="hero-sub">
+          Ищем сильных агентов и тех, кто хочет вырасти с нуля — в адекватную команду без токсичности, со своим юристом и честной сеткой.
+        </p>
+        <div class="person-strip">
+          <div>
+            <div class="person-name">Екатерина Дмитриева</div>
+            <div class="person-role">Руководитель группы · +7 987 509-15-45</div>
+          </div>
+          <a class="btn-mini" href="#coffee">На кофе →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-kicker">Выбери свой сценарий</div>
+      <h2>Что ты получишь с первого дня</h2>
+      <div class="seg" role="tablist">
+        <button id="btn-exp" class="active" onclick="setMode('exp')">Я с опытом</button>
+        <button id="btn-new" onclick="setMode('new')">Я без опыта</button>
+      </div>
+      <ul class="perks-list" id="perks-list"></ul>
+    </section>
+
+    <section class="card">
+      <div class="sec-kicker">Прозрачная математика</div>
+      <h2>Посчитай свой доход в команде</h2>
+
+      <div class="calc-row">
+        <div class="calc-head">
+          <span>Сделок в месяц</span>
+          <strong id="deals-label">2 сделки</strong>
+        </div>
+        <input id="deals-range" type="range" min="1" max="6" step="1" value="2" oninput="recalc()" />
+      </div>
+
+      <div class="calc-row">
+        <div class="calc-head">
+          <span>Средняя комиссия по сделке</span>
+        </div>
+        <div class="chips">
+          <button class="chip" onclick="setFee(100000, this)">100 000 ₽</button>
+          <button class="chip active" onclick="setFee(150000, this)">150 000 ₽</button>
+          <button class="chip" onclick="setFee(200000, this)">200 000 ₽</button>
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div class="tier-line">
+          <span>Твоя ставка по сетке</span>
+          <span class="tier-badge" id="tier-badge">Специалист · 60%</span>
+        </div>
+        <div class="income-big" id="income-month">180 000 ₽ / мес</div>
+        <div class="income-sub" id="income-year">≈ 2 160 000 ₽ в год чистыми на руки</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-kicker">Внутренняя кухня</div>
+      <h2>Почему у нас комфортно работать</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="ic">⚖️</div>
+          <h3>Свой штатный юрист</h3>
+          <p>Договоры, проверки и сложные сделки берёт юротдел — ты не тонешь в бумагах.</p>
+        </div>
+        <div class="mini-card">
+          <div class="ic">⚡</div>
+          <h3>Сильная CRM</h3>
+          <p>Автоматизация, база объектов и быстрые заявки — порядок в каждой сделке.</p>
+        </div>
+        <div class="mini-card">
+          <div class="ic">📍</div>
+          <h3>2 офиса в Пензе</h3>
+          <p>Удобные современные офисы на Южной и в Арбеково — работай там, где ближе.</p>
+        </div>
+        <div class="mini-card">
+          <div class="ic">🤝</div>
+          <h3>Ноль токсичности</h3>
+          <p>Наставник рядом, честный % без скрытых вычетов и живая поддержка команды.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-card" id="coffee">
+      <div class="sec-kicker">Без душных собеседований</div>
+      <h2>Познакомимся за чашкой кофе?</h2>
+      <p>Просто напиши Екатерине — покажем офис, расскажем про сетку 50% → 60% → 70% и ответим на любые вопросы.</p>
+      <div class="btn-stack">
+        <a class="btn btn-primary" href="https://wa.me/79875091545?text=%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%D0%B2%D0%B8%D0%B4%D0%B5%D0%BB%28%D0%B0%29%20%D0%BF%D1%80%D0%B8%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D0%90%D0%9D%20%C2%AB%D0%92%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B6%D0%B8%D1%82%D1%8C%20%D0%B2%20%D0%94%D0%9E%D0%9C%D0%95%C2%BB%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D1%84%D0%B5%20%D0%B8%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%D0%B1%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%D1%85." target="_blank" rel="noopener">💬 Написать в WhatsApp</a>
+        <a class="btn btn-ghost" href="https://t.me/+79875091545" target="_blank" rel="noopener">✈️ Написать в Telegram</a>
+        <a class="btn btn-ghost" href="tel:+79875091545">📞 Позвонить: +7 987 509-15-45</a>
+      </div>
+      <div class="qr-footer">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTgiIGhlaWdodD0iMTk4IiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoNikiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoMzN2MzNoLTMzeiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzBjMGUxMCIgZD0iTTIgMi41aDdtMSAwaDFtNCAwaDFtMyAwaDRtMSAwaDdtLTI5IDFoMW01IDBoMW0xIDBoMW0xIDBoNG0yIDBoMm0yIDBoMW0xIDBoMW01IDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTMgMGg1bTMgMGgxbTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtNSAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0zIDBoM20xIDBoM20yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTUgMGgxbTMgMGg0bTIgMGg0bTIgMGgxbTUgMGgxbS0yOSAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTIxIDFoMm0xIDBoMm0xIDBoMW0xIDBoNW0tMjEgMWgxbTEgMGgybTEgMGgzbTUgMGgxbTMgMGgxbTEgMGgxbTIgMGgxbTIgMGgxbTEgMGgybS0yOSAxaDNtMiAwaDFtMSAwaDRtMiAwaDFtMiAwaDltMyAwaDFtLTI4IDFoMm0xIDBoM20yIDBoMW0zIDBoMW0yIDBoMW0xIDBoMW0yIDBoMm0zIDBoMm0tMjcgMWgybTUgMGgybTIgMGgxbTMgMGgxbTEgMGgzbTMgMGgxbTMgMGgxbS0yOSAxaDJtNCAwaDVtMyAwaDFtMiAwaDFtMiAwaDFtMiAwaDFtMSAwaDJtLTI2IDFoMW0xIDBoMm03IDBoMW0xIDBoNm0yIDBoMW0zIDBoM20tMjkgMWgybTQgMGgzbTEgMGgybTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgybTEgMGgzbS0yNiAxaDFtMyAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMiAwaDFtLTI4IDFoMm0zIDBoMm0yIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoM20yIDBoM20xIDBoMW0tMjQgMWgxbTQgMGgybTMgMGgybTEgMGgxbTIgMGgxbTIgMGgxbTEgMGgzbS0yOCAxaDFtMSAwaDFtMSAwaDFtMSAwaDJtMiAwaDZtMSAwaDJtMyAwaDNtMSAwaDFtLTI0IDFoMW0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoNW00IDBoMW0zIDBoMW0tMjYgMWgybTMgMGg0bTMgMGgxNG0tMTkgMWg0bTQgMGgxbTIgMGgybTMgMGg1bS0yOSAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtLTI4IDFoMW01IDBoMW0xIDBoMm0yIDBoM20xIDBoMW0zIDBoMW0zIDBoMm0xIDBoMm0tMjkgMWgxbTEgMGgzbTEgMGgxbTMgMGgxbTYgMGgxbTIgMGg1bTEgMGgxbS0yNyAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtNCAwaDNtMSAwaDNtMiAwaDJtMiAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0xIDBoMm0yIDBoMW0xIDBoMW0zIDBoM20yIDBoMW0yIDBoMW0xIDBoMW0tMjkgMWgxbTUgMGgxbTUgMGgxbTIgMGgybTEgMGgxbTEgMGgxbTQgMGgxbTEgMGgxbS0yOCAxaDdtMSAwaDRtMSAwaDFtMSAwaDFtMyAwaDVtMSAwaDFtMSAwaDEiLz48L2c+PC9zdmc+Cg==" alt="QR WhatsApp Екатерины" />
+        <span><strong>Екатерина Дмитриева</strong><br>Руководитель группы АН «Время жить в ДОМЕ»<br>Отсканируйте QR, чтобы открыть чат</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PERKS = {
+      exp: [
+        'Честный потолок <strong>до 70%</strong> — прозрачная квартальная сетка без скрытых вычетов',
+        '<strong>Свой штатный юрист</strong> и автоматизация документов — больше времени на сделки',
+        '<strong>Сильная CRM</strong>, реклама и готовые инструменты для быстрого закрытия',
+        '<strong>Адекватная команда</strong> без микроменеджмента и токсичности + 2 офиса в Пензе'
+      ],
+      new: [
+        '<strong>Старт сразу с 50%</strong> — а не 30–35%, как в большинстве агентств',
+        '<strong>Личный наставник (РОП)</strong> рядом на каждом шаге до первой сделки и дальше',
+        '<strong>Пошаговое обучение с нуля</strong>: от первого звонка до выдачи ключей',
+        '<strong>Юридическая поддержка</strong> и современная CRM — ты никогда не останешься один'
+      ]
+    };
+
+    let mode = 'exp';
+    let fee = 150000;
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById('btn-exp').classList.toggle('active', m === 'exp');
+      document.getElementById('btn-new').classList.toggle('active', m === 'new');
+      const ul = document.getElementById('perks-list');
+      ul.innerHTML = PERKS[m].map(t => `<li><span class="dot">✓</span><span>${t}</span></li>`).join('');
+      recalc();
+    }
+
+    function setFee(val, el) {
+      fee = val;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      recalc();
+    }
+
+    function fmt(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function declDeals(n) {
+      if (n === 1) return '1 сделка';
+      if (n >= 2 && n <= 4) return n + ' сделки';
+      return n + ' сделок';
+    }
+
+    function recalc() {
+      const deals = parseInt(document.getElementById('deals-range').value, 10);
+      document.getElementById('deals-label').textContent = declDeals(deals);
+
+      const qDeals = deals * 3;
+      const qVal = qDeals * fee;
+
+      let pct = 50;
+      let tier = 'Агент · 50%';
+      if (qDeals >= 10 || qVal >= 1200000) {
+        pct = 70;
+        tier = 'Эксперт · 70%';
+      } else if (qDeals >= 7 || qVal >= 800000) {
+        pct = 60;
+        tier = 'Специалист · 60%';
+      } else if (mode === 'exp' && deals >= 2) {
+        pct = 60;
+        tier = 'Опытный старт · 60%';
+      }
+
+      const monthIncome = deals * fee * (pct / 100);
+      const yearIncome = monthIncome * 12;
+
+      document.getElementById('tier-badge').textContent = tier;
+      document.getElementById('income-month').textContent = fmt(monthIncome) + ' ₽ / мес';
+      document.getElementById('income-year').textContent = '≈ ' + fmt(yearIncome) + ' ₽ в год (квартал: ' + qDeals + ' сд. / ' + fmt(qVal) + ' ₽)';
+    }
+
+    setMode('exp');
+  </script>
+</body>
+</html>
